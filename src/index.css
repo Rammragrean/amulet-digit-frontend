@@ -1,18 +1,84 @@
 @import "tailwindcss";
 
+/* ─────────────────────────────────────────────────
+   AMULET DIGIT — Sage + Gold Theme System
+   Inspired by Thai amulets, premium feel
+   ───────────────────────────────────────────────── */
+
 @layer base {
+  /* ════════ LIGHT MODE (default) — Sage Green + Gold ════════ */
   :root {
-    --color-bg: #0f0f1a;
-    --color-surface: #1a1a2e;
-    --color-surface-2: #16213e;
-    --color-primary: #7c3aed;
-    --color-primary-light: #a78bfa;
-    --color-gold: #f59e0b;
-    --color-gold-light: #fcd34d;
-    --color-text: #f1f5f9;
-    --color-text-muted: #94a3b8;
-    --color-success: #22c55e;
-    --color-danger: #ef4444;
+    /* Backgrounds */
+    --color-bg: #f5f1e8;              /* warm cream page bg */
+    --color-surface: #faf7ef;         /* ivory card */
+    --color-surface-2: #ebe5d6;       /* tab/secondary surface */
+    --color-surface-3: #d4cfc0;       /* divider/border */
+
+    /* Brand */
+    --color-primary: #7a8a6a;         /* sage green */
+    --color-primary-dark: #5d6b50;    /* darker sage for hover */
+    --color-primary-light: #a4b399;   /* lighter sage for tints */
+
+    /* Accent */
+    --color-gold: #b8945a;            /* metallic gold */
+    --color-gold-light: #d4b884;      /* light gold for highlights */
+    --color-gold-dark: #8a6e40;       /* dark gold for text on cream */
+
+    /* Text */
+    --color-text: #2d2820;            /* deep brown-black */
+    --color-text-muted: #6b6354;      /* muted brown */
+    --color-text-soft: #8a8270;       /* very soft brown for hints */
+
+    /* Status */
+    --color-success: #6b8a4f;         /* sage success */
+    --color-danger: #b85450;          /* terracotta red */
+    --color-warning: #c9a05f;         /* amber */
+
+    /* Heatmap (earth tones — light mode) */
+    --heat-0: #f5f1e8;     /* none */
+    --heat-1: #e8dec5;     /* cold */
+    --heat-2: #d4c08a;     /* warm */
+    --heat-3: #b8945a;     /* hot */
+    --heat-4: #8a6e40;     /* very hot */
+
+    /* Effects */
+    --shadow-card: 0 2px 12px rgba(45, 40, 32, 0.06);
+    --shadow-elevated: 0 8px 24px rgba(45, 40, 32, 0.12);
+    --gradient-gold: linear-gradient(135deg, #d4b884 0%, #b8945a 50%, #8a6e40 100%);
+    --gradient-sage: linear-gradient(135deg, #a4b399 0%, #7a8a6a 100%);
+  }
+
+  /* ════════ DARK MODE — Deep Sage + Warm Gold ════════ */
+  [data-theme="dark"] {
+    --color-bg: #1a1d18;              /* deep sage-black */
+    --color-surface: #242821;         /* dark card */
+    --color-surface-2: #2e3329;       /* secondary surface */
+    --color-surface-3: #3a3f33;       /* divider */
+
+    --color-primary: #9bab8d;         /* lighter sage in dark */
+    --color-primary-dark: #7a8a6a;
+    --color-primary-light: #b8c5ad;
+
+    --color-gold: #d4b884;            /* warmer gold in dark */
+    --color-gold-light: #e8d4a8;
+    --color-gold-dark: #b8945a;
+
+    --color-text: #f0ead8;            /* warm cream text */
+    --color-text-muted: #b8b09a;
+    --color-text-soft: #8a8270;
+
+    --color-success: #8aa86b;
+    --color-danger: #d47670;
+    --color-warning: #e0b878;
+
+    --heat-0: #242821;
+    --heat-1: #3a3f33;
+    --heat-2: #5d6b50;
+    --heat-3: #b8945a;
+    --heat-4: #e8d4a8;
+
+    --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.3);
+    --shadow-elevated: 0 8px 24px rgba(0, 0, 0, 0.5);
   }
 
   * {
@@ -32,13 +98,98 @@
     font-family: 'Sarabun', 'Noto Sans Thai', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+    overscroll-behavior-y: none;
   }
 
-  /* LINE LIFF full screen */
+  html {
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+  }
+
   #root {
     display: flex;
     flex-direction: column;
     max-width: 430px;
     margin: 0 auto;
+    min-height: 100dvh;
+    background: var(--color-bg);
+  }
+}
+
+/* ─────────────────────────────────────────────────
+   Utility classes for amulet-style components
+   ───────────────────────────────────────────────── */
+
+@layer utilities {
+  /* Gold gradient button */
+  .btn-gold {
+    background: var(--gradient-gold);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(184, 148, 90, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  .btn-gold:hover {
+    box-shadow: 0 6px 16px rgba(184, 148, 90, 0.4);
+  }
+  .btn-gold:active {
+    transform: translateY(1px);
+  }
+
+  /* Sage button */
+  .btn-sage {
+    background: var(--color-primary);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(122, 138, 106, 0.25);
+  }
+  .btn-sage:hover {
+    background: var(--color-primary-dark);
+  }
+
+  /* Card with subtle shadow */
+  .card-amulet {
+    background: var(--color-surface);
+    border: 1px solid var(--color-surface-3);
+    box-shadow: var(--shadow-card);
+    border-radius: 1.5rem;
+  }
+
+  /* Premium gold border card */
+  .card-premium {
+    background: var(--color-surface);
+    border: 2px solid transparent;
+    background-image:
+      linear-gradient(var(--color-surface), var(--color-surface)),
+      var(--gradient-gold);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    border-radius: 1.5rem;
+    box-shadow: var(--shadow-elevated);
+  }
+
+  /* Sparkle hover effect for gold buttons */
+  .shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+  .shimmer::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.3),
+      transparent
+    );
+    transition: left 0.6s ease;
+  }
+  .shimmer:hover::after {
+    left: 100%;
   }
 }
